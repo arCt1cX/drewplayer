@@ -51,7 +51,7 @@ public partial class OverlayWindow
                 FontSize = 13, VerticalAlignment = VerticalAlignment.Center,
                 Foreground = active ? Brushes.White : new SolidColorBrush(Color.FromArgb(0xB3, 0xFF, 0xFF, 0xFF)),
             };
-            var close = new Button { Style = (Style)FindResource("IconButton"), Width = 22, Height = 22, Margin = new Thickness(6, 0, -4, 0), Content = Icons.Make(Icons.Close, 12, stroke: 2.4), ToolTip = "Close tab" };
+            var close = new Button { Style = (Style)FindResource("IconButton"), Width = 22, Height = 22, Margin = new Thickness(6, 0, -4, 0), Content = Icons.Make(Icons.Close, 12, stroke: 2.4), ToolTip = L.T("Close tab") };
             close.Click += (_, _) => _main.CloseTab(idx);
 
             var row = new StackPanel { Orientation = Orientation.Horizontal };
@@ -78,7 +78,7 @@ public partial class OverlayWindow
             TabStrip.Children.Add(tab);
         }
 
-        var plus = new Button { Style = (Style)FindResource("IconButton"), Width = 30, Height = 30, Content = Icons.Make(Icons.Plus, 16), ToolTip = "Open in new tab (Ctrl+T)" };
+        var plus = new Button { Style = (Style)FindResource("IconButton"), Width = 30, Height = 30, Content = Icons.Make(Icons.Plus, 16), ToolTip = L.T("Open in new tab (Ctrl+T)") };
         plus.Click += (_, _) => _main.RunAction("new_tab");
         TabStrip.Children.Add(plus);
     }
@@ -168,7 +168,7 @@ public partial class OverlayWindow
                 Margin = new Thickness(0, 0, 0, -7), IsHitTestVisible = false,
             });
         BtnAutoNext.Content = g;
-        BtnAutoNext.ToolTip = on ? "Auto-advance: on (plays the next file when this one ends)" : "Auto-advance: off (click to play the next file when this one ends)";
+        BtnAutoNext.ToolTip = L.T(on ? "Auto-advance: on (plays the next file when this one ends)" : "Auto-advance: off (click to play the next file when this one ends)");
     }
 
 }

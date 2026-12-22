@@ -138,6 +138,7 @@ public sealed class SettingsStore : IDisposable
         Current = s.Clone();
         LastError = null;
         Write(Current);
+        L.Use(Current.Ui.Language);
         Reloaded?.Invoke(true);
     }
 
@@ -156,6 +157,7 @@ public sealed class SettingsStore : IDisposable
         {
             _debounce!.Stop();
             Load();
+            L.Use(Current.Ui.Language);
             Reloaded?.Invoke(false);
         }, dispatcher);
         _debounce.Stop();

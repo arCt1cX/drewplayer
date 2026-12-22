@@ -19,8 +19,8 @@ internal static class PhotoIO
     {
         using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         var decoder = BitmapDecoder.Create(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-        if (decoder.Frames.Count == 0) throw new NotSupportedException("No image data");
-        if (decoder.Frames.Count > 1) throw new NotSupportedException("Animated images can't be edited");
+        if (decoder.Frames.Count == 0) throw new NotSupportedException(L.T("No image data"));
+        if (decoder.Frames.Count > 1) throw new NotSupportedException(L.T("Animated images can't be edited"));
 
         var frame = decoder.Frames[0];
         BitmapMetadata? meta = null;

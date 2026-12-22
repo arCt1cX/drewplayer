@@ -10,8 +10,8 @@
         <SolidColorBrush x:Key="Accent" Color="#5DCAA5" />
         <SolidColorBrush x:Key="TextMain" Color="#F2FFFFFF" />
         <SolidColorBrush x:Key="TextDim" Color="#B3FFFFFF" />
-        <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
-        <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+        <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+        <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
 
         <Style x:Key="IconButton" TargetType="Button">
             <Setter Property="Width" Value="38" />

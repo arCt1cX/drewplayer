@@ -1,0 +1,17 @@
+DrewPlayer - third-party notices
+================================
+
+DrewPlayer's own source code is released under the MIT License (see LICENSE).
+The release packages also contain the following component, unmodified:
+
+libmpv (libmpv-2.dll)
+  The mpv media player library, statically linked with FFmpeg and other libraries.
+  License:   GNU General Public License v2 or later / GNU Lesser General Public
+             License v2.1 or later, depending on the build and its components.
+             https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+             https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+  Project:   https://mpv.io
+  Source:    https://github.com/mpv-player/mpv
+             https://github.com/FFmpeg/FFmpeg
+  Build:     by shinchiro; build scripts and the list of the included libraries:
+             https://github.com/shinchiro/mpv-winbuild-cmake

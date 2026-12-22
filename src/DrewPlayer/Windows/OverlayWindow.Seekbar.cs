@@ -136,7 +136,7 @@ public partial class OverlayWindow
     {
         double f = Math.Clamp(e.GetPosition(VolBar).X / VolBar.ActualWidth, 0, 1);
         _main.SetVolume(f * VolMax);
-        Osd($"Volume {f * VolMax:0}%");
+        Osd(L.F("Volume {0:0}%", f * VolMax));
     }
 
 

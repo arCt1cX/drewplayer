@@ -12,14 +12,16 @@ namespace DrewPlayer;
 
 public partial class SettingsWindow
 {
+    // these helpers translate the texts they get: pass them in English
+
     private void Title1(string text) =>
-        Page.Children.Add(new TextBlock { Text = text, FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 18) });
+        Page.Children.Add(new TextBlock { Text = L.T(text), FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 18) });
 
     private void Hint(string text) =>
-        Page.Children.Add(new TextBlock { Text = text, FontSize = 13, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, -6, 0, 16) });
+        Page.Children.Add(new TextBlock { Text = L.T(text), FontSize = 13, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, -6, 0, 16) });
 
     private static TextBlock Hint2(string text) =>
-        new() { Text = text, FontSize = 13, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap };
+        new() { Text = L.T(text), FontSize = 13, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap };
 
     private static UIElement Pad(UIElement e) { if (e is FrameworkElement f) f.Margin = new Thickness(0, 8, 0, 8); return e; }
 
@@ -38,7 +40,7 @@ public partial class SettingsWindow
     {
         Page.Children.Add(new TextBlock
         {
-            Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 6, 0, 8),
+            Text = L.T(title), FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 6, 0, 8),
             Foreground = (Brush)FindResource("Accent"),
         });
         var sp = new StackPanel();
@@ -62,8 +64,8 @@ public partial class SettingsWindow
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 180 });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var left = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 20, 0) };
-        left.Children.Add(new TextBlock { Text = label, FontSize = 14 });
-        if (hint != null) left.Children.Add(new TextBlock { Text = hint, FontSize = 12, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+        left.Children.Add(new TextBlock { Text = L.T(label), FontSize = 14 });
+        if (hint != null) left.Children.Add(new TextBlock { Text = L.T(hint), FontSize = 12, Foreground = DimBrush, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
         g.Children.Add(left);
         if (control is FrameworkElement fe) fe.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(control, 1);
@@ -96,7 +98,7 @@ public partial class SettingsWindow
 
     private Button FieldButton(string text, Action? onClick)
     {
-        var b = new Button { Content = text, Style = (Style)Resources["Field"] };
+        var b = new Button { Content = L.T(text), Style = (Style)Resources["Field"] };
         if (onClick != null) b.Click += (_, _) => onClick();
         return b;
     }
@@ -107,7 +109,7 @@ public partial class SettingsWindow
         var b = FieldButton("", null);
         b.Width = 260;
         b.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-        var text = new TextBlock { Text = options.FirstOrDefault(o => o.id == current).label ?? options[0].label, TextTrimming = TextTrimming.CharacterEllipsis };
+        var text = new TextBlock { Text = L.T(options.FirstOrDefault(o => o.id == current).label ?? options[0].label), TextTrimming = TextTrimming.CharacterEllipsis };
         var dock = new DockPanel();
         var arrow = new TextBlock { Text = "▾", Foreground = DimBrush, Margin = new Thickness(8, 0, 0, 0) };
         DockPanel.SetDock(arrow, Dock.Right);
@@ -118,8 +120,8 @@ public partial class SettingsWindow
         var menu = new ContextMenu { PlacementTarget = b, Placement = PlacementMode.Bottom };
         foreach (var (id, label) in options)
         {
-            var mi = new MenuItem { Header = label };
-            mi.Click += (_, _) => { text.Text = label; set(id); Commit(); };
+            var mi = new MenuItem { Header = L.T(label) };
+            mi.Click += (_, _) => { text.Text = L.T(label); set(id); Commit(); };
             menu.Items.Add(mi);
         }
         b.Click += (_, _) => { menu.MinWidth = b.ActualWidth; menu.IsOpen = true; };
@@ -156,7 +158,7 @@ public partial class SettingsWindow
         tb.TextChanged += (_, _) => { if (Num.TryParse(tb.Text, out var v)) set(v); };
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 0, 0) };
         sp.Children.Add(tb);
-        sp.Children.Add(new TextBlock { Text = unit, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = DimBrush, FontSize = 12 });
+        sp.Children.Add(new TextBlock { Text = L.T(unit), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = DimBrush, FontSize = 12 });
         return sp;
     }
 

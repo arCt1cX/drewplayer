@@ -131,7 +131,7 @@ public partial class SettingsWindow
 
         var del = FieldButton("✕", () => { _rows.Remove(r); SaveRowsAndRebuild(); });
         del.Width = 36; del.HorizontalContentAlignment = HorizontalAlignment.Center; del.Padding = new Thickness(0, 7, 0, 7);
-        del.ToolTip = "Remove";
+        del.ToolTip = L.T("Remove");
         del.Margin = new Thickness(10, 0, 0, 0);
         Grid.SetColumn(del, 3);
         g.Children.Add(del);
@@ -148,7 +148,7 @@ public partial class SettingsWindow
         CancelCapture();
         _capturing = r;
         _captureBtn = b;
-        b.Content = "Press a key…";
+        b.Content = L.T("Press a key…");
         b.Foreground = (Brush)FindResource("Accent");
         b.BorderBrush = (Brush)FindResource("Accent");
         b.Focus();
@@ -158,7 +158,7 @@ public partial class SettingsWindow
     {
         if (_capturing != null && _captureBtn != null)
         {
-            _captureBtn.Content = _capturing.Chord.Length > 0 ? KeyChord.Pretty(_capturing.Chord) : "No key";
+            _captureBtn.Content = _capturing.Chord.Length > 0 ? KeyChord.Pretty(_capturing.Chord) : L.T("No key");
             _captureBtn.Foreground = _capturing.Chord.Length > 0 ? Brushes.White : DimBrush;
             _captureBtn.BorderBrush = Brushes.Transparent;
         }

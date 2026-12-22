@@ -2,6 +2,7 @@
 bin/
 obj/
 dist/
+release/
 
 # libmpv is downloaded by scripts/get-libmpv.ps1, never committed
 lib/

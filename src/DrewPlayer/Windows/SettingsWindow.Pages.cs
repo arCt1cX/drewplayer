@@ -33,6 +33,10 @@ public partial class SettingsWindow
     private void BuildGeneral()
     {
         Title1("General");
+        Card("Language",
+            Row("Language", null,
+                Choice(_s.Ui.Language, L.Languages, v => _s.Ui.Language = v)));
+
         Card("Startup",
             Row("Open in fullscreen", "Every file starts directly in fullscreen",
                 Toggle(_s.Playback.StartFullscreen, v => _s.Playback.StartFullscreen = v)),
@@ -41,7 +45,7 @@ public partial class SettingsWindow
             Row("Show intro", "The film-reel animation on launch",
                 Toggle(_s.Splash.Enabled, v => _s.Splash.Enabled = v)),
             Row("Intro duration", null,
-                SliderBox(0.5, 3, 0.1, _s.Splash.DurationMs / 1000.0, v => _s.Splash.DurationMs = (int)(v * 1000), v => $"{v:0.0} s")));
+                SliderBox(0.5, 3, 0.1, _s.Splash.DurationMs / 1000.0, v => _s.Splash.DurationMs = (int)(v * 1000), v => L.F("{0:0.0} s", v))));
 
         Card("Playback",
             Row("When reopening a file", null,
@@ -115,7 +119,7 @@ public partial class SettingsWindow
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.Children.Add(preview);
-            var text = new TextBlock { Text = label, FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
+            var text = new TextBlock { Text = L.T(label), FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
             Grid.SetColumn(text, 1);
             g.Children.Add(text);
             Grid.SetColumn(sw, 2);
@@ -144,7 +148,7 @@ public partial class SettingsWindow
 
         Card("On-screen controls",
             Row("Hide controls after", "Without moving the mouse, while playing",
-                SliderBox(0.5, 10, 0.5, _s.Ui.ControlsHideDelayMs / 1000.0, v => _s.Ui.ControlsHideDelayMs = (int)(v * 1000), v => $"{v:0.0} s")),
+                SliderBox(0.5, 10, 0.5, _s.Ui.ControlsHideDelayMs / 1000.0, v => _s.Ui.ControlsHideDelayMs = (int)(v * 1000), v => L.F("{0:0.0} s", v))),
             Row("Controls opacity", null,
                 SliderBox(20, 100, 5, _s.Ui.ControlsOpacity * 100, v => _s.Ui.ControlsOpacity = v / 100, v => $"{v:0}%")),
             Row("Waveform density", "Number of bars",
@@ -201,14 +205,14 @@ public partial class SettingsWindow
         {
             TextWrapping = TextWrapping.Wrap, FontSize = 13, Foreground = DimBrush,
             Text = registered
-                ? (string.Equals(regExe, exe, StringComparison.OrdinalIgnoreCase) ? "DrewPlayer is registered. If files still open in another app, click the button and confirm in Windows Settings."
-                                                                                  : $"Another copy is registered: {regExe}")
-                : "Not registered yet.",
+                ? (string.Equals(regExe, exe, StringComparison.OrdinalIgnoreCase) ? L.T("DrewPlayer is registered. If files still open in another app, click the button and confirm in Windows Settings.")
+                                                                                  : L.F("Another copy is registered: {0}", regExe))
+                : L.T("Not registered yet."),
         };
         var btnReg = FieldButton("Set as default player", () =>
         {
             if (devCopy && MessageBox.Show(this,
-                    "You are running a development build (bin folder).\nInstall it first with install.ps1, otherwise files will point to this folder.\n\nRegister this copy anyway?",
+                    L.T("You are running a development build (bin folder).\nInstall it first with install.ps1, otherwise files will point to this folder.\n\nRegister this copy anyway?"),
                     "DrewPlayer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             App.RegisterSelf(_store.Current);
             Registration.OpenDefaultAppsPage();
@@ -228,7 +232,7 @@ public partial class SettingsWindow
                 FieldButton("Open settings.json (advanced)", MainWindow.OpenJsonFile),
                 FieldButton("Reset everything", () =>
                 {
-                    if (MessageBox.Show(this, "Reset all settings (including keys) to their defaults?", "DrewPlayer",
+                    if (MessageBox.Show(this, L.T("Reset all settings (including keys) to their defaults?"), "DrewPlayer",
                             MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                     _s = new Settings { Version = 8, Keys = SettingsStore.DefaultKeys() };
                     App.ApplyAccent(_s.Ui.AccentColor);
@@ -238,7 +242,7 @@ public partial class SettingsWindow
 
         var ver = typeof(App).Assembly.GetName().Version;
         Card("Info",
-            Pad(Hint2($"DrewPlayer {ver?.ToString(3)}  ·  engine: libmpv\n{exe}")));
+            Pad(Hint2(L.F("DrewPlayer {0}  ·  engine: libmpv\n{1}", ver?.ToString(3), exe))));
     }
 
 }

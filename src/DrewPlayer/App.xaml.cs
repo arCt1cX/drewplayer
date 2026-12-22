@@ -62,11 +62,15 @@ public partial class App : Application
         DispatcherUnhandledException += (_, ex) =>
         {
             LogError(ex.Exception);
-            MessageBox.Show(ex.Exception.Message, "DrewPlayer - error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Exception.Message, L.T("DrewPlayer - error"), MessageBoxButton.OK, MessageBoxImage.Error);
             ex.Handled = true;
         };
 
         Store.Load();
+        L.Use(Store.Current.Ui.Language);
+#if DEBUG
+        if (Environment.GetEnvironmentVariable("DREWPLAYER_LANG") is { Length: > 0 } lang) L.Use(lang);
+#endif
         DrewPlayer.MainWindow.Mark("settings loaded");
 
 #if DEBUG
@@ -107,6 +111,14 @@ public partial class App : Application
             Shutdown(0);
             return;
         }
+        if (e.Args.Contains("--unregister-self"))
+        {
+            // used by the uninstaller: leaves the associations alone if they belong to another copy
+            if (string.Equals(Registration.RegisteredExe, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
+                Registration.Unregister();
+            Shutdown(0);
+            return;
+        }
         if (e.Args.Contains("--unregister"))
         {
             Registration.Unregister();
@@ -116,7 +128,7 @@ public partial class App : Application
 
         if (!File.Exists(IOPath.Combine(AppContext.BaseDirectory, "libmpv-2.dll")))
         {
-            MessageBox.Show("libmpv-2.dll is missing next to DrewPlayer.exe.\nWithout the mpv engine nothing can be played.",
+            MessageBox.Show(L.T("libmpv-2.dll is missing next to DrewPlayer.exe.\nWithout the mpv engine nothing can be played."),
                 "DrewPlayer", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
             return;

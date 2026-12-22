@@ -1,6 +1,7 @@
 ﻿<Window x:Class="DrewPlayer.OverlayWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DrewPlayer"
         Title="DrewPlayer" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ShowInTaskbar="False" ResizeMode="NoResize" AllowDrop="True"
         FontFamily="{StaticResource UiFont}" Icon="/Assets/drewplayer.ico">
@@ -10,7 +11,7 @@
         <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
             <Image x:Name="EmptyIcon" Width="76" Height="76" HorizontalAlignment="Center"
                    RenderOptions.BitmapScalingMode="HighQuality" />
-            <TextBlock Text="Drop a video, a song or a photo here" Margin="0,22,0,0" HorizontalAlignment="Center"
+            <TextBlock Text="{local:T 'Drop a video, a song or a photo here'}" Margin="0,22,0,0" HorizontalAlignment="Center"
                        FontSize="18" Foreground="{StaticResource TextMain}" />
             <TextBlock x:Name="EmptyHint" Text="or press O to open a file" Margin="0,6,0,0" HorizontalAlignment="Center"
                        FontSize="13" Foreground="{StaticResource TextDim}" />
@@ -42,7 +43,7 @@
                 <DockPanel LastChildFill="True" Margin="0,0,12,0">
                     <Border x:Name="DownloadBadge" DockPanel.Dock="Right" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"
                             CornerRadius="10" Padding="10,3" Background="#33FFFFFF" IsHitTestVisible="False">
-                        <TextBlock Text="⬇ downloading" FontSize="12" Foreground="{DynamicResource Accent}" />
+                        <TextBlock Text="{local:T ⬇ downloading}" FontSize="12" Foreground="{DynamicResource Accent}" />
                     </Border>
                     <Grid>
                         <TextBlock x:Name="TitleText" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="14"
@@ -52,13 +53,13 @@
                 </DockPanel>
                 <!-- top bar buttons: order/placement come from the settings (Layout) -->
                 <StackPanel x:Name="TopButtons" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BtnMore" Style="{StaticResource IconButton}" ToolTip="More" />
-                    <Button x:Name="BtnOpen" Style="{StaticResource IconButton}" ToolTip="Open file" />
-                    <Button x:Name="BtnBright" Style="{StaticResource IconButton}" ToolTip="Brightness" />
-                    <Button x:Name="BtnSettings" Style="{StaticResource IconButton}" ToolTip="Settings" />
-                    <Button x:Name="BtnZen" Style="{StaticResource IconButton}" ToolTip="Zen mode" />
-                    <Button x:Name="BtnMin" Style="{StaticResource IconButton}" ToolTip="Minimize" />
-                    <Button x:Name="BtnClose" Style="{StaticResource CloseButton}" ToolTip="Close" />
+                    <Button x:Name="BtnMore" Style="{StaticResource IconButton}" ToolTip="{local:T More}" />
+                    <Button x:Name="BtnOpen" Style="{StaticResource IconButton}" ToolTip="{local:T Open file}" />
+                    <Button x:Name="BtnBright" Style="{StaticResource IconButton}" ToolTip="{local:T Brightness}" />
+                    <Button x:Name="BtnSettings" Style="{StaticResource IconButton}" ToolTip="{local:T Settings}" />
+                    <Button x:Name="BtnZen" Style="{StaticResource IconButton}" ToolTip="{local:T Zen mode}" />
+                    <Button x:Name="BtnMin" Style="{StaticResource IconButton}" ToolTip="{local:T Minimize}" />
+                    <Button x:Name="BtnClose" Style="{StaticResource CloseButton}" ToolTip="{local:T Close}" />
                 </StackPanel>
             </Grid>
         </Grid>
@@ -70,7 +71,7 @@
                 <DockPanel Margin="0,0,0,10">
                     <TextBlock x:Name="BrightValue" DockPanel.Dock="Right" FontFamily="{StaticResource MonoFont}" FontSize="12.5"
                                Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
-                    <TextBlock Text="Brightness" FontSize="13" Foreground="{StaticResource TextMain}" VerticalAlignment="Center" />
+                    <TextBlock Text="{local:T Brightness}" FontSize="13" Foreground="{StaticResource TextMain}" VerticalAlignment="Center" />
                 </DockPanel>
                 <Grid x:Name="BrightBar" Width="200" Height="24" Background="#01000000" Cursor="Hand">
                     <Border Height="4" CornerRadius="2" Background="#40FFFFFF" VerticalAlignment="Center" />
@@ -80,7 +81,7 @@
                         <Ellipse x:Name="BrightKnob" Width="14" Height="14" Fill="White" Canvas.Top="5" />
                     </Canvas>
                 </Grid>
-                <Button x:Name="BtnBrightReset" Content="Reset" HorizontalAlignment="Right" Margin="0,10,0,0" Padding="10,4"
+                <Button x:Name="BtnBrightReset" Content="{local:T Reset}" HorizontalAlignment="Right" Margin="0,10,0,0" Padding="10,4"
                         Focusable="False" Cursor="Hand" Foreground="White" FontSize="12">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
@@ -125,15 +126,15 @@
             <!-- left | waveform | right: what goes where comes from the Layout setting -->
             <DockPanel VerticalAlignment="Bottom" Margin="12,0,12,12" Height="40" LastChildFill="True">
                 <StackPanel x:Name="BottomLeft" DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BtnPrevFile" Style="{StaticResource IconButton}" ToolTip="Previous file (Page Up)" />
+                    <Button x:Name="BtnPrevFile" Style="{StaticResource IconButton}" ToolTip="{local:T Previous file (Page Up)}" />
                     <Button x:Name="BtnPlay" Style="{StaticResource IconButton}" Width="42" Height="40" />
-                    <Button x:Name="BtnNextFile" Style="{StaticResource IconButton}" ToolTip="Next file (Page Down)" />
+                    <Button x:Name="BtnNextFile" Style="{StaticResource IconButton}" ToolTip="{local:T Next file (Page Down)}" />
                 </StackPanel>
                 <StackPanel x:Name="BottomRight" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock x:Name="TimeText" Margin="4,0,10,0" VerticalAlignment="Center"
                                FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{StaticResource TextMain}" />
                     <StackPanel x:Name="VolGroup" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="BtnVol" Style="{StaticResource IconButton}" ToolTip="Mute (M)" />
+                        <Button x:Name="BtnVol" Style="{StaticResource IconButton}" ToolTip="{local:T Mute (M)}" />
                         <Grid x:Name="VolBar" Width="78" Height="26" Margin="2,0,10,0" Background="#01000000" Cursor="Hand">
                             <Border Height="4" CornerRadius="2" Background="#40FFFFFF" VerticalAlignment="Center" />
                             <Border x:Name="VolFill" Height="4" CornerRadius="2" Background="{DynamicResource Accent}"
@@ -143,7 +144,7 @@
                     <TextBlock x:Name="SpeedText" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed"
                                FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{DynamicResource Accent}" />
                     <Button x:Name="BtnAutoNext" Style="{StaticResource IconButton}" />
-                    <Button x:Name="BtnFs" Style="{StaticResource IconButton}" ToolTip="Fullscreen (F)" />
+                    <Button x:Name="BtnFs" Style="{StaticResource IconButton}" ToolTip="{local:T Fullscreen (F)}" />
                 </StackPanel>
                 <Canvas x:Name="Wave" Height="30" Margin="10,0,12,0" VerticalAlignment="Center"
                         Background="#01000000" Cursor="Hand" />
@@ -151,10 +152,10 @@
 
             <StackPanel x:Name="ImageNav" VerticalAlignment="Bottom" Margin="0,0,0,12" Height="40" Orientation="Horizontal"
                         HorizontalAlignment="Center" Visibility="Collapsed">
-                <Button x:Name="BtnPrev" Style="{StaticResource IconButton}" ToolTip="Previous photo" />
+                <Button x:Name="BtnPrev" Style="{StaticResource IconButton}" ToolTip="{local:T Previous photo}" />
                 <TextBlock x:Name="ImageCounter" Margin="14,0" VerticalAlignment="Center" MinWidth="60" TextAlignment="Center"
                            FontFamily="{StaticResource MonoFont}" FontSize="13" Foreground="{StaticResource TextMain}" />
-                <Button x:Name="BtnNext" Style="{StaticResource IconButton}" ToolTip="Next photo" />
+                <Button x:Name="BtnNext" Style="{StaticResource IconButton}" ToolTip="{local:T Next photo}" />
             </StackPanel>
 
             <Border x:Name="HoverTip" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,58"

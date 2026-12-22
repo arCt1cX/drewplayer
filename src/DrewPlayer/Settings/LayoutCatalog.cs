@@ -6,7 +6,10 @@ using IOPath = System.IO.Path;
 
 namespace DrewPlayer;
 
-public sealed record LayoutItem(string Id, string Label, bool AvOnly);
+public sealed record LayoutItem(string Id, string Name, bool AvOnly)
+{
+    public string Label => L.T(Name);
+}
 
 /// <summary>Items that can be placed in the top / bottom bar.</summary>
 public static class LayoutCatalog

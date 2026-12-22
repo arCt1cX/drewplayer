@@ -38,6 +38,8 @@ public sealed class MouseSettings
 
 public sealed class UiSettings
 {
+    /// <summary>"auto" = Windows language, or one of <see cref="L.Languages"/>.</summary>
+    public string Language { get; set; } = "auto";
     public int ControlsHideDelayMs { get; set; } = 2000;
     public bool StartInZen { get; set; } = false;
     /// <summary>true = a single DrewPlayer: files opened later go to new tabs.</summary>

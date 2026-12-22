@@ -206,11 +206,11 @@ public partial class MainWindow
         static string Pat(IEnumerable<string> e) => string.Join(";", e.Select(x => "*" + x));
         var dlg = new OpenFileDialog
         {
-            Title = "Open file",
+            Title = L.T("Open file"),
             Multiselect = true,
-            Filter = $"All supported|{Pat(App.VideoExt.Concat(App.AudioExt).Concat(App.ImageExt).Concat(App.PartialExt))}" +
-                     $"|Video|{Pat(App.VideoExt)}|Audio|{Pat(App.AudioExt)}|Photos|{Pat(App.ImageExt)}" +
-                     $"|Downloading|{Pat(App.PartialExt)}|All files|*.*",
+            Filter = $"{L.T("All supported")}|{Pat(App.VideoExt.Concat(App.AudioExt).Concat(App.ImageExt).Concat(App.PartialExt))}" +
+                     $"|{L.T("Video")}|{Pat(App.VideoExt)}|{L.T("Audio")}|{Pat(App.AudioExt)}|{L.T("Photos")}|{Pat(App.ImageExt)}" +
+                     $"|{L.T("Downloading")}|{Pat(App.PartialExt)}|{L.T("All files")}|*.*",
         };
         if (CurrentFile != null && !CurrentFile.Contains("://")) dlg.InitialDirectory = IOPath.GetDirectoryName(CurrentFile);
         if (dlg.ShowDialog(this) != true) return;

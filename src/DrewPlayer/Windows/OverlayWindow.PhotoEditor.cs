@@ -49,7 +49,7 @@ public partial class OverlayWindow
         try { _photo = PhotoIO.Load(path); }
         catch (Exception ex)
         {
-            Osd("This image can't be edited: " + ex.Message, 3500, force: true);
+            Osd(L.F("This image can't be edited: {0}", ex.Message), 3500, force: true);
             return;
         }
         _editPath = path;
@@ -67,7 +67,7 @@ public partial class OverlayWindow
     private void CloseEditor(bool askIfChanged)
     {
         if (askIfChanged && _undo.Count > 0 &&
-            MessageBox.Show(this, "Discard your changes to this photo?", "DrewPlayer",
+            MessageBox.Show(this, L.T("Discard your changes to this photo?"), "DrewPlayer",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         EditorLayer.Visibility = Visibility.Collapsed;
         EditImage.Source = null;
@@ -121,12 +121,12 @@ public partial class OverlayWindow
         catch (Exception ex)
         {
             if (inPlace) _main.ReloadCurrent();
-            Osd("Couldn't save: " + ex.Message, 4000, force: true);
+            Osd(L.F("Couldn't save: {0}", ex.Message), 4000, force: true);
             return;
         }
         CloseEditor(askIfChanged: false);
         if (inPlace) { _main.ReloadCurrent(); Osd("Photo saved", 1500, force: true); }
-        else { _main.Open(target); Osd("Saved as " + IOPath.GetFileName(target), 2500, force: true); }
+        else { _main.Open(target); Osd(L.F("Saved as {0}", IOPath.GetFileName(target)), 2500, force: true); }
     }
 
     /// <summary>Keys while the editor is open. Returns true if handled (nothing reaches the player).</summary>
@@ -154,7 +154,7 @@ public partial class OverlayWindow
     {
         if (_edit == null) return;
         EditImage.Source = _edit;
-        EditInfo.Text = $"{_edit.PixelWidth} × {_edit.PixelHeight}" + (_undo.Count > 0 ? "   ·   edited" : "");
+        EditInfo.Text = $"{_edit.PixelWidth} × {_edit.PixelHeight}" + (_undo.Count > 0 ? "   ·   " + L.T("edited") : "");
         CropCanvas.Visibility = _cropMode ? Visibility.Visible : Visibility.Collapsed;
         BuildEditBar();
         if (_cropMode) Dispatcher.BeginInvoke(DrawCrop, System.Windows.Threading.DispatcherPriority.Loaded);
@@ -166,13 +166,13 @@ public partial class OverlayWindow
         p.Clear();
         Button Tool(string icon, string tip, Action a, bool enabled = true)
         {
-            var b = new Button { Style = (Style)FindResource("IconButton"), Content = Icons.Make(icon, 19), ToolTip = tip, IsEnabled = enabled, Opacity = enabled ? 1 : 0.35 };
+            var b = new Button { Style = (Style)FindResource("IconButton"), Content = Icons.Make(icon, 19), ToolTip = L.T(tip), IsEnabled = enabled, Opacity = enabled ? 1 : 0.35 };
             b.Click += (_, _) => a();
             return b;
         }
         Button Pill(string text, Action a, bool accent = false, bool enabled = true, string? tip = null)
         {
-            var b = new Button { Style = (Style)FindResource(accent ? "PillAccent" : "PillButton"), Content = text, IsEnabled = enabled, ToolTip = tip };
+            var b = new Button { Style = (Style)FindResource(accent ? "PillAccent" : "PillButton"), Content = L.T(text), IsEnabled = enabled, ToolTip = tip == null ? null : L.T(tip) };
             b.Click += (_, _) => a();
             return b;
         }

@@ -50,7 +50,7 @@ public partial class MainWindow
     {
         if (!HasFile) return;
         var path = CurrentFile!;
-        if (MessageBox.Show(_overlay!, $"Move \"{IOPath.GetFileName(path)}\" to the Recycle Bin?", "DrewPlayer",
+        if (MessageBox.Show(_overlay!, L.F("Move \"{0}\" to the Recycle Bin?", IOPath.GetFileName(path)), "DrewPlayer",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         BuildFolderList(path, askExplorer: false);
@@ -96,7 +96,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            _overlay?.Osd("Couldn't copy: " + ex.Message, 3000, force: true);
+            _overlay?.Osd(L.F("Couldn't copy: {0}", ex.Message), 3000, force: true);
         }
     }
 
@@ -119,7 +119,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            _overlay?.Osd("Couldn't set the background: " + ex.Message, 3000, force: true);
+            _overlay?.Osd(L.F("Couldn't set the background: {0}", ex.Message), 3000, force: true);
         }
     }
 
@@ -128,7 +128,7 @@ public partial class MainWindow
         if (_mpv == null || AudioOnly) return;
         var deg = ((int)VideoRotation + 90) % 360;
         _mpv.Set("video-rotate", deg);
-        _overlay?.Osd($"Rotation {deg}°");
+        _overlay?.Osd(L.F("Rotation {0}°", deg));
     }
 
     private void CycleAspect()
@@ -136,7 +136,7 @@ public partial class MainWindow
         if (_mpv == null || AudioOnly) return;
         _aspectIndex = (_aspectIndex + 1) % AspectRatios.Length;
         _mpv.Set("video-aspect-override", AspectRatios[_aspectIndex].value);
-        _overlay?.Osd("Aspect ratio: " + AspectLabel);
+        _overlay?.Osd(L.F("Aspect ratio: {0}", L.T(AspectLabel)));
     }
 
     private void AbLoop()
@@ -147,8 +147,8 @@ public partial class MainWindow
         var b = _mpv.GetDouble("ab-loop-b");
         _overlay?.Osd(AbLoopState switch
         {
-            "A set" => $"Loop start (A): {FormatTime(a ?? 0)} — press again to set the end",
-            "A → B" => $"Looping {FormatTime(a ?? 0)} → {FormatTime(b ?? 0)}",
+            "A set" => L.F("Loop start (A): {0} — press again to set the end", FormatTime(a ?? 0)),
+            "A → B" => L.F("Looping {0} → {1}", FormatTime(a ?? 0), FormatTime(b ?? 0)),
             _ => "A-B loop off",
         }, 2200, force: true);
     }
@@ -158,7 +158,7 @@ public partial class MainWindow
         if (_mpv == null) return;
         if (seconds == 0) _mpv.Set("audio-delay", 0.0);
         else _mpv.CommandSync("add", "audio-delay", Num.Inv(seconds));
-        _overlay?.Osd($"Audio delay {AudioDelay * 1000:+0;−0;0} ms");
+        _overlay?.Osd(L.F("Audio delay {0:+0;−0;0} ms", AudioDelay * 1000));
     }
 
     private void LoadSubtitles()
@@ -166,13 +166,13 @@ public partial class MainWindow
         if (_mpv == null || CurrentFile == null || IsImage) return;
         var dlg = new OpenFileDialog
         {
-            Title = "Load subtitles",
-            Filter = "Subtitles|*.srt;*.ass;*.ssa;*.vtt;*.sub;*.sup;*.idx|All files|*.*",
+            Title = L.T("Load subtitles"),
+            Filter = $"{L.T("Subtitles")}|*.srt;*.ass;*.ssa;*.vtt;*.sub;*.sup;*.idx|{L.T("All files")}|*.*",
         };
         if (HasFile) dlg.InitialDirectory = IOPath.GetDirectoryName(CurrentFile);
         if (dlg.ShowDialog(this) != true) return;
         _mpv.Command("sub-add", dlg.FileName, "select");
-        _overlay?.Osd("Subtitles: " + IOPath.GetFileName(dlg.FileName));
+        _overlay?.Osd(L.F("{0}: {1}", L.T("Subtitles"), IOPath.GetFileName(dlg.FileName)));
     }
 
     private void ToggleDeinterlace()

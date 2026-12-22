@@ -44,11 +44,13 @@ public partial class SettingsWindow : Window
 
         if (App.AppIcon != null) { Icon = App.AppIcon; LogoIcon.Source = App.AppIcon; }
         App.IconChanged += OnIconChanged;
+        L.Changed += OnLanguageChanged;
         _store.Reloaded += OnExternalReload;
         Closed += (_, _) =>
         {
             if (_commit.IsEnabled) { _commit.Stop(); _saving = true; _store.Save(_s); _saving = false; }
             App.IconChanged -= OnIconChanged;
+            L.Changed -= OnLanguageChanged;
             _store.Reloaded -= OnExternalReload;
         };
         SourceInitialized += (_, _) => Native.SetDarkMode(new WindowInteropHelper(this).Handle);
@@ -56,7 +58,7 @@ public partial class SettingsWindow : Window
 
         foreach (var (id, label) in Pages)
         {
-            var rb = new RadioButton { Content = label, Style = (Style)Resources["Nav"], GroupName = "nav", IsChecked = id == _page };
+            var rb = new RadioButton { Tag = id, Content = L.T(label), Style = (Style)Resources["Nav"], GroupName = "nav", IsChecked = id == _page };
             rb.Checked += (_, _) => { _page = id; Build(); };
             NavPanel.Children.Add(rb);
         }
@@ -68,10 +70,14 @@ public partial class SettingsWindow : Window
     internal async Task DebugDump(string dir)
     {
         Directory.CreateDirectory(dir);
-        foreach (var (id, label) in Pages)
+        // switch back and forth: catches texts that don't follow a language change
+        var lang = L.Current;
+        L.Use(lang == "en" ? "zh-CN" : "en");
+        L.Use(lang);
+        foreach (var (id, _) in Pages)
         {
             // select the nav item too, so the screenshot shows the right page highlighted
-            var rb = NavPanel.Children.OfType<RadioButton>().First(r => (string)r.Content == label);
+            var rb = NavPanel.Children.OfType<RadioButton>().First(r => (string)r.Tag == id);
             if (rb.IsChecked == true) Build(); else rb.IsChecked = true;
             await Task.Delay(300);
             var root = (FrameworkElement)Content;
@@ -106,6 +112,13 @@ public partial class SettingsWindow : Window
         Icon = App.AppIcon;
         LogoIcon.Source = App.AppIcon;
         if (_iconPreview != null) _iconPreview.Source = App.AppIcon;
+    }
+
+    private void OnLanguageChanged()
+    {
+        foreach (var rb in NavPanel.Children.OfType<RadioButton>())
+            rb.Content = L.T(Pages.First(p => p.id == (string)rb.Tag).label);
+        Build();
     }
 
     private bool _saving;

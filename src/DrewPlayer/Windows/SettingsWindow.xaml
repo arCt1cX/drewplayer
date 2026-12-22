@@ -1,7 +1,8 @@
 ﻿<Window x:Class="DrewPlayer.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Settings — DrewPlayer" Width="900" Height="680" MinWidth="720" MinHeight="480"
+        xmlns:local="clr-namespace:DrewPlayer"
+        Title="{local:T Settings — DrewPlayer}" Width="900" Height="680" MinWidth="720" MinHeight="480"
         Background="#0E1210" Foreground="#F2FFFFFF" FontFamily="{StaticResource UiFont}" FontSize="14"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="True">
     <Window.Resources>
@@ -227,7 +228,7 @@
                 <Image x:Name="LogoIcon" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" />
                 <TextBlock Text="DrewPlayer" Margin="10,0,0,0" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
             </StackPanel>
-            <TextBlock x:Name="SavedHint" DockPanel.Dock="Bottom" Text="Changes apply instantly" Margin="8,0"
+            <TextBlock x:Name="SavedHint" DockPanel.Dock="Bottom" Text="{local:T Changes apply instantly}" Margin="8,0"
                        FontSize="12" Foreground="{StaticResource Dim}" TextWrapping="Wrap" />
             <StackPanel x:Name="NavPanel" />
         </DockPanel>

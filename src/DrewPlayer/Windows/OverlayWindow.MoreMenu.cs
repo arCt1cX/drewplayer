@@ -26,7 +26,7 @@ public partial class OverlayWindow
             var key = KeyFor(action);
             var mi = new MenuItem
             {
-                Header = text, Style = (Style)FindResource("DarkMenuItem"), IsEnabled = enabled,
+                Header = L.T(text), Style = (Style)FindResource("DarkMenuItem"), IsEnabled = enabled,
                 InputGestureText = key != null ? KeyChord.Pretty(key) : "",
             };
             if (color != null) mi.Foreground = color;
@@ -47,13 +47,13 @@ public partial class OverlayWindow
         {
             if (video)
             {
-                Item($"Rotate video  ({_main.VideoRotation:0}°)", "rotate");
-                Item($"Aspect ratio: {_main.AspectLabel}", "aspect");
-                Item($"Deinterlace: {(_main.Deinterlace ? "on" : "off")}", "deinterlace");
+                Item(L.F("Rotate video  ({0:0}°)", _main.VideoRotation), "rotate");
+                Item(L.F("Aspect ratio: {0}", L.T(_main.AspectLabel)), "aspect");
+                Item(_main.Deinterlace ? "Deinterlace: on" : "Deinterlace: off", "deinterlace");
                 Sep();
             }
-            Item($"A-B loop: {_main.AbLoopState}", "ab_loop");
-            Item($"Audio delay −100 ms  ({_main.AudioDelay * 1000:+0;−0;0} ms)", "audio_delay -0.1");
+            Item(L.F("A-B loop: {0}", L.T(_main.AbLoopState)), "ab_loop");
+            Item(L.F("Audio delay −100 ms  ({0:+0;−0;0} ms)", _main.AudioDelay * 1000), "audio_delay -0.1");
             Item("Audio delay +100 ms", "audio_delay 0.1");
             Item("Reset audio delay", "audio_delay 0", enabled: Math.Abs(_main.AudioDelay) > 0.0001);
             if (video)

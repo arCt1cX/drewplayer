@@ -156,7 +156,7 @@ public partial class OverlayWindow : Window
             if (KeyChord.TryParse(k, out var key, out var mods)) _keys[(key, mods)] = action;
             else bad.Add(k);
         }
-        if (bad.Count > 0) Osd("Unrecognized keys: " + string.Join(", ", bad), 4000, force: true);
+        if (bad.Count > 0) Osd(L.F("Unrecognized keys: {0}", string.Join(", ", bad)), 4000, force: true);
 
         _hide.Interval = TimeSpan.FromMilliseconds(Math.Clamp(S.Ui.ControlsHideDelayMs, 300, 60000));
 
@@ -172,6 +172,7 @@ public partial class OverlayWindow : Window
         UpdateClip();
         UpdateHint();
         UpdateButtons();
+        SetTabs(); // tooltips in the current language
     }
 
     private double BarOpacity => Math.Clamp(S.Ui.ControlsOpacity, 0.1, 1);
@@ -181,7 +182,7 @@ public partial class OverlayWindow : Window
     private void UpdateHint()
     {
         var k = KeyFor("open");
-        EmptyHint.Text = k != null ? $"or press {k} to open a file" : "or use the button in the top right corner";
+        EmptyHint.Text = k != null ? L.F("or press {0} to open a file", k) : L.T("or use the button in the top right corner");
     }
 
     private string? KeyFor(string action) =>

@@ -222,14 +222,14 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             App.LogError(ex);
-            MessageBox.Show("Could not start mpv:\n" + ex.Message, "DrewPlayer", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(L.F("Could not start mpv:\n{0}", ex.Message), "DrewPlayer", MessageBoxButton.OK, MessageBoxImage.Error);
             Close();
             return;
         }
 
         _store.Reloaded += OnSettingsReloaded;
         _store.Watch(Dispatcher);
-        if (_store.LastError != null) _overlay.Osd("Error in settings.json — " + _store.LastError, 5000, force: true);
+        if (_store.LastError != null) _overlay.Osd(L.F("Error in settings.json — {0}", _store.LastError), 5000, force: true);
 
         if (_startFile != null) Open(_startFile);
         Ready?.Invoke();
@@ -320,7 +320,7 @@ public partial class MainWindow : Window
         return t.TotalHours >= 1 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{t.Minutes}:{t.Seconds:00}";
     }
 
-    private static string FormatSpan(double s) => s >= 60 && s % 60 == 0 ? $"{s / 60:0} min" : $"{s:0.#}s";
+    private static string FormatSpan(double s) => s >= 60 && s % 60 == 0 ? L.F("{0:0} min", s / 60) : L.F("{0:0.#}s", s);
 
     private bool _shutdown;
     private void Shutdown()

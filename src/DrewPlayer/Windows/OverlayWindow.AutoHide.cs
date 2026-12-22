@@ -24,7 +24,7 @@ public partial class OverlayWindow
             if (announce)
             {
                 var k = KeyFor("zen");
-                Osd(k != null ? $"Zen — press {k} to exit" : "Zen", 1500, force: true);
+                Osd(k != null ? L.F("Zen — press {0} to exit", k) : "Zen", 1500, force: true);
             }
         }
         else
@@ -87,10 +87,11 @@ public partial class OverlayWindow
     }
 
 
+    /// <summary>Short message over the video. Fixed texts are translated here; use L.F for the ones with values.</summary>
     public void Osd(string text, int ms = 1200, bool force = false)
     {
         if (!force && (!S.Ui.OsdMessages || (_zen && !S.Ui.OsdInZen))) return;
-        OsdText.Text = text;
+        OsdText.Text = L.T(text);
         OsdBox.BeginAnimation(OpacityProperty, null);
         OsdBox.Opacity = 1;
         _osdTimer.Stop();

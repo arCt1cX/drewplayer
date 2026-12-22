@@ -56,20 +56,20 @@ public partial class MainWindow
                 _mpv.Command("add", "volume", Num.Inv(n));
                 var vol = Math.Clamp(Volume + n, 0, Math.Max(100, S.Playback.VolumeMax));
                 if (Muted) _mpv.Set("mute", false);
-                o.Osd($"Volume {vol:0}%");
+                o.Osd(L.F("Volume {0:0}%", vol));
                 break;
             case "mute":
                 _mpv.Command("cycle", "mute");
-                o.Osd(Muted ? $"Volume {Volume:0}%" : "Muted");
+                o.Osd(Muted ? L.F("Volume {0:0}%", Volume) : "Muted");
                 break;
             case "speed":
                 var spd = Math.Clamp(Math.Round(Speed + n, 2), 0.1, 8);
                 _mpv.Set("speed", spd);
-                o.Osd($"Speed {spd:0.##}×");
+                o.Osd(L.F("Speed {0:0.##}×", spd));
                 break;
             case "speed_reset":
                 _mpv.Set("speed", 1.0);
-                o.Osd("Speed 1×");
+                o.Osd(L.F("Speed {0:0.##}×", 1));
                 break;
             case "autonext": ToggleAutoNext(); break;
             case "menu": o.ShowMoreMenu(); break;
@@ -107,7 +107,7 @@ public partial class MainWindow
                 break;
             case "sub_delay":
                 _mpv.CommandSync("add", "sub-delay", Num.Inv(n));
-                o.Osd($"Subtitle delay {(_mpv.GetDouble("sub-delay") ?? 0) * 1000:0} ms");
+                o.Osd(L.F("Subtitle delay {0:0} ms", (_mpv.GetDouble("sub-delay") ?? 0) * 1000));
                 break;
             case "loop":
                 _mpv.CommandSync("cycle-values", "loop-file", "inf", "no");
@@ -129,10 +129,10 @@ public partial class MainWindow
             case "minimize": WindowState = WindowState.Minimized; break;
             case "quit": Close(); break;
             case "mpv":
-                if (_mpv.CommandString(arg) < 0) o.Osd("mpv command failed: " + arg);
+                if (_mpv.CommandString(arg) < 0) o.Osd(L.F("mpv command failed: {0}", arg));
                 break;
             default:
-                o.Osd($"Unknown action: \"{name}\"");
+                o.Osd(L.F("Unknown action: \"{0}\"", name));
                 break;
         }
     }
@@ -155,7 +155,7 @@ public partial class MainWindow
         Brightness = Math.Clamp(Math.Round(v), -100, 100);
         _mpv.Set("brightness", Brightness);
         _overlay?.OnBrightnessChanged();
-        if (osd) _overlay?.Osd(Brightness == 0 ? "Brightness reset" : $"Brightness {(Brightness > 0 ? "+" : "")}{Brightness:0}");
+        if (osd) _overlay?.Osd(Brightness == 0 ? "Brightness reset" : L.F("Brightness {0:+0;-0;0}", Brightness));
     }
 
     private void ZoomStep(int dir)
@@ -165,7 +165,7 @@ public partial class MainWindow
         double z = Math.Clamp(Zoom + dir * 0.25, -2, 4);
         _mpv.Set("video-zoom", z);
         if (z <= 0) { _mpv.Set("video-pan-x", 0.0); _mpv.Set("video-pan-y", 0.0); }
-        _overlay?.Osd($"Zoom {Math.Pow(2, z) * 100:0}%");
+        _overlay?.Osd(L.F("Zoom {0:0}%", Math.Pow(2, z) * 100));
     }
 
     private void ResetZoom()
@@ -174,7 +174,7 @@ public partial class MainWindow
         _mpv.Set("video-zoom", 0.0);
         _mpv.Set("video-pan-x", 0.0);
         _mpv.Set("video-pan-y", 0.0);
-        _overlay?.Osd("Zoom 100%");
+        _overlay?.Osd(L.F("Zoom {0:0}%", 100));
     }
 
     /// <summary>Pans the zoomed image. dx/dy in window pixels.</summary>
@@ -199,7 +199,7 @@ public partial class MainWindow
         if (w != null) parts.Add($"{w}×{h}");
         parts.Add(codec.Split(' ')[0]);
         if (fps > 0) parts.Add($"{fps:0.##} fps");
-        if (!IsImage && !AudioOnly) parts.Add(string.IsNullOrEmpty(hw) || hw == "no" ? "CPU decoding" : $"GPU decoding ({hw})");
+        if (!IsImage && !AudioOnly) parts.Add(string.IsNullOrEmpty(hw) || hw == "no" ? L.T("CPU decoding") : L.F("GPU decoding ({0})", hw));
         _overlay?.Osd(string.Join("   ·   ", parts), 4000, force: true);
     }
 
@@ -217,11 +217,11 @@ public partial class MainWindow
     {
         _mpv!.CommandSync("cycle", type);
         var id = _mpv.GetString(type);
-        if (id == null || id == "no") { _overlay!.Osd($"{label}: off"); return; }
+        if (id == null || id == "no") { _overlay!.Osd(L.F("{0}: off", L.T(label))); return; }
         var lang = _mpv.GetString($"current-tracks/{type}/lang");
         var title = _mpv.GetString($"current-tracks/{type}/title");
         var desc = string.Join(" · ", new[] { lang, title }.Where(x => !string.IsNullOrWhiteSpace(x)));
-        _overlay!.Osd($"{label}: {(desc.Length > 0 ? desc : "track " + id)}");
+        _overlay!.Osd(L.F("{0}: {1}", L.T(label), desc.Length > 0 ? desc : L.F("track {0}", id)));
     }
 
     public void OpenSettings()
@@ -259,7 +259,7 @@ public partial class MainWindow
         if (_hwnd != IntPtr.Zero && !IsFullscreen) Native.SetCorners(_hwnd, S.Window.RoundedCorners);
         _overlay?.ApplySettings();
         if (!fromUi)
-            _overlay?.Osd(_store.LastError == null ? "Settings reloaded" : "Error in settings.json — " + _store.LastError,
+            _overlay?.Osd(_store.LastError == null ? "Settings reloaded" : L.F("Error in settings.json — {0}", _store.LastError),
                 _store.LastError == null ? 1400 : 5000, force: true);
     }
 

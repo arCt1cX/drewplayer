@@ -7,7 +7,10 @@ using IOPath = System.IO.Path;
 namespace DrewPlayer;
 
 /// <summary>Every bindable action, with labels for the UI.</summary>
-public sealed record ActionInfo(string Id, string Label, string? Unit = null, double DefaultParam = 0);
+public sealed record ActionInfo(string Id, string Name, string? Unit = null, double DefaultParam = 0)
+{
+    public string Label => L.T(Name);
+}
 
 public static class ActionCatalog
 {

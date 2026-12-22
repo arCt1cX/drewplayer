@@ -50,7 +50,7 @@ public partial class SettingsWindow
         // top bar
         var top = new Grid { VerticalAlignment = VerticalAlignment.Top, Height = 54 };
         top.Background = new LinearGradientBrush(Color.FromArgb(0xA6, 0, 0, 0), Color.FromArgb(0, 0, 0, 0), 90);
-        top.Children.Add(new TextBlock { Text = "my-video.mp4", Foreground = DimBrush, FontSize = 12, Margin = new Thickness(14, 16, 0, 0), IsHitTestVisible = false });
+        top.Children.Add(new TextBlock { Text = L.T("my-video.mp4"), Foreground = DimBrush, FontSize = 12, Margin = new Thickness(14, 16, 0, 0), IsHitTestVisible = false });
         _zoneTop = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 8, 8, 0), MinWidth = 120, MinHeight = 38, Background = Brushes.Transparent };
         top.Children.Add(_zoneTop);
         screen.Children.Add(top);
@@ -67,7 +67,7 @@ public partial class SettingsWindow
         // ---- hidden tray ----
         Page.Children.Add(new TextBlock
         {
-            Text = "Hidden", FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 20, 0, 8),
+            Text = L.T("Hidden"), FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 20, 0, 8),
             Foreground = (Brush)FindResource("Accent"),
         });
         _zoneHidden = new WrapPanel { MinHeight = 46, Background = Brushes.Transparent };
@@ -125,7 +125,7 @@ public partial class SettingsWindow
         var hidden = LayoutCatalog.All.Select(i => i.Id).Where(i => !_s.Layout.Top.Contains(i) && !_s.Layout.Bottom.Contains(i)).ToList();
         foreach (var id in hidden) _zoneHidden.Children.Add(Chip(id));
         if (hidden.Count == 0)
-            _zoneHidden.Children.Add(new TextBlock { Text = "Drop here the buttons you don't want to see", Foreground = DimBrush, FontSize = 12, Margin = new Thickness(4, 12, 0, 0), IsHitTestVisible = false });
+            _zoneHidden.Children.Add(new TextBlock { Text = L.T("Drop here the buttons you don't want to see"), Foreground = DimBrush, FontSize = 12, Margin = new Thickness(4, 12, 0, 0), IsHitTestVisible = false });
     }
 
     /// <summary>Insertion index from the mouse position (ignores the dragged button).</summary>

@@ -34,6 +34,7 @@ decide what every key, click and on-screen button does — without ever editing 
 - **Video tools** — rotate sideways phone videos, aspect ratio override, A-B loop, audio delay, external subtitles, deinterlacing.
 - **Brightness control**, playback speed, subtitles and audio tracks, frame stepping, screenshots.
 - **Your colors everywhere** — accent color, app icon and per-type file icons (video, audio, photo, download) so you can tell files apart in Explorer at a glance.
+- **English and 简体中文** — follows the Windows language, or pick one in Settings → General.
 - **Proper Windows citizen** — single instance, file associations without admin rights, opens directly in fullscreen if you want, no flicker on open or close.
 
 <p align="center">
@@ -69,9 +70,14 @@ DrewPlayer is a thin WPF shell around **libmpv**, the engine behind mpv — the 
 
 ### Download
 
-Grab `DrewPlayer-x.y.z-win-x64.zip` from the [latest release](https://github.com/arCt1cX/drewplayer/releases/latest),
-extract it somewhere permanent (e.g. `%LOCALAPPDATA%\Programs\DrewPlayer`) and run `DrewPlayer.exe`.
-Everything, libmpv included, is in the zip.
+From the [latest release](https://github.com/arCt1cX/drewplayer/releases/latest), pick one:
+
+- **Installer** — `DrewPlayer-x.y.z-setup.exe`. No admin rights needed; if the .NET 8 Desktop Runtime is missing,
+  it downloads it from Microsoft (that part asks for admin rights). Run a newer installer to update: settings are kept.
+- **Zip** — `DrewPlayer-x.y.z-win-x64.zip`. Extract it somewhere permanent (e.g. `%LOCALAPPDATA%\Programs\DrewPlayer`)
+  and run `DrewPlayer.exe`.
+
+Everything, libmpv included, is in both.
 
 ### Build and install from source
 
@@ -85,6 +91,9 @@ powershell -ExecutionPolicy Bypass -File scripts\get-libmpv.ps1
 # 2. build a Release version and install it to %LOCALAPPDATA%\Programs\DrewPlayer (+ Start menu shortcut)
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
+
+`scripts\package.ps1` builds the release files (installer and zip) into `release\`; it needs
+[Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 For development, `dotnet run --project src/DrewPlayer` works too once `lib\libmpv-2.dll` is in place.
 
@@ -133,14 +142,20 @@ run a raw mpv command via the `mpv <command>` action.
 src/DrewPlayer/
 ├── App.xaml(.cs)          startup, single instance, command-line modes
 ├── Core/                  libmpv wrapper, Win32 interop, file associations, folder ordering
+├── Localization/          UI languages
 ├── Settings/              settings model + storage, bindable actions, key chords, button layout
 ├── Graphics/              stroke icons and the runtime icon generator
 └── Windows/               video window, UI overlay, settings window, intro
-scripts/                   get-libmpv, install, register/unregister, icon generator
+scripts/                   get-libmpv, install, register/unregister, release packaging, icon generator
 ```
 
 The video is rendered by mpv into a native child window; since WPF cannot draw on top of it,
 the whole UI lives in a transparent overlay window kept glued to the video window.
+
+### Translating
+
+English texts are the keys: copy [`ZhCn.cs`](src/DrewPlayer/Localization/ZhCn.cs), translate the values and add the
+language to [`L.cs`](src/DrewPlayer/Localization/L.cs). Anything missing is shown in English.
 
 ## Known limitations
 
@@ -152,5 +167,5 @@ the whole UI lives in a transparent overlay window kept glued to the video windo
 
 - Playback engine: [mpv / libmpv](https://github.com/mpv-player/mpv), Windows builds by [shinchiro](https://github.com/shinchiro/mpv-winbuild-cmake).
   libmpv is **not** included in this repository; it is downloaded by `scripts/get-libmpv.ps1` and is
-  licensed under its own terms (GPLv2+/LGPLv2.1+, depending on the build).
+  licensed under its own terms (GPLv2+/LGPLv2.1+, depending on the build): see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 - DrewPlayer's own source code is released under the [MIT License](LICENSE).

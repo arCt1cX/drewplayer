@@ -78,7 +78,7 @@ internal static class Registration
         var cmd = $"\"{exe}\" \"%1\"";
         var cu = Registry.CurrentUser;
 
-        foreach (var (id, name) in new[] { (ProgVideo, "Video (DrewPlayer)"), (ProgAudio, "Audio (DrewPlayer)"), (ProgImage, "Photo (DrewPlayer)"), (ProgDownload, "Downloading file (DrewPlayer)") })
+        foreach (var (id, name) in new[] { (ProgVideo, L.T("Video (DrewPlayer)")), (ProgAudio, L.T("Audio (DrewPlayer)")), (ProgImage, L.T("Photo (DrewPlayer)")), (ProgDownload, L.T("Downloading file (DrewPlayer)")) })
         {
             using var p = cu.CreateSubKey($@"{Classes}\{id}");
             p.SetValue("", name);
@@ -97,7 +97,7 @@ internal static class Registration
         using (var cap = cu.CreateSubKey(CapPath))
         {
             cap.SetValue("ApplicationName", "DrewPlayer");
-            cap.SetValue("ApplicationDescription", "Lightweight player for video, audio and photos");
+            cap.SetValue("ApplicationDescription", L.T("Lightweight player for video, audio and photos"));
             cap.SetValue("ApplicationIcon", iconRef);
         }
 
