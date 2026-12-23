@@ -111,6 +111,7 @@ public partial class OverlayWindow : Window
         DragOver += (_, e) => { e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; };
 
         Wave.SizeChanged += (_, _) => BuildWave();
+        ButtonRow.SizeChanged += (_, _) => FitBottomBar();
         Wave.MouseMove += OnWaveMove;
         Wave.MouseLeftButtonDown += OnWaveDown;
         Wave.MouseLeftButtonUp += OnWaveUp;

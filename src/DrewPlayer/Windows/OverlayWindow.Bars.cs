@@ -110,6 +110,7 @@ public partial class OverlayWindow
         UpdateAutoNextButton();
         if (!S.Layout.Top.Contains("brightness") && !S.Layout.Bottom.Contains("brightness"))
             BrightPanel.Visibility = Visibility.Collapsed;
+        FitBottomBar();
     }
 
     private IEnumerable<(string id, FrameworkElement el)> LayoutElements() =>
@@ -125,12 +126,12 @@ public partial class OverlayWindow
     private void ApplyLayout()
     {
         var lay = S.Layout;
-        var key = string.Join(",", lay.Top) + "|" + string.Join(",", lay.Bottom);
+        var key = string.Join(",", lay.Top) + "|" + string.Join(",", lay.Bottom) + "|" + _seekOnOwnRow;
         if (key == _appliedLayout) return;
         _appliedLayout = key;
 
         var map = LayoutElements().ToDictionary(x => x.id, x => x.el);
-        foreach (var el in map.Values.Append(SpeedText))
+        foreach (var el in map.Values.Append(SpeedText).Append(Wave))
             (el.Parent as Panel)?.Children.Remove(el);
 
         foreach (var id in lay.Top)
@@ -141,15 +142,55 @@ public partial class OverlayWindow
         for (int i = 0; i < lay.Bottom.Count; i++)
         {
             if (!map.TryGetValue(lay.Bottom[i], out var el)) continue;
-            (i < wave ? BottomLeft : BottomRight).Children.Add(el);
+            var row = _seekOnOwnRow && el == TimeText ? (Panel)SeekRow : i < wave ? BottomLeft : BottomRight;
+            row.Children.Add(el);
         }
         // speed indicator: always right after the waveform
         BottomRight.Children.Insert(0, SpeedText);
+        // the waveform goes last: it fills what the others leave free
+        (_seekOnOwnRow ? SeekRow : ButtonRow).Children.Add(Wave);
+        SeekRow.Visibility = _seekOnOwnRow ? Visibility.Visible : Visibility.Collapsed;
 
         // brightness panel next to its button
         bool bottom = lay.Bottom.Contains("brightness");
         BrightPanel.VerticalAlignment = bottom ? VerticalAlignment.Bottom : VerticalAlignment.Top;
-        BrightPanel.Margin = bottom ? new Thickness(0, 0, 12, 60) : new Thickness(0, 52, 12, 0);
+        BrightPanel.Margin = bottom ? new Thickness(0, 0, 12, AboveSeek + 2) : new Thickness(0, 52, 12, 0);
+    }
+
+    private const double MinWaveWidth = 160;
+    private bool _seekOnOwnRow;
+
+    /// <summary>Distance from the bottom edge of the window to just above the waveform.</summary>
+    private double AboveSeek => _seekOnOwnRow ? 92 : 58;
+
+    /// <summary>
+    /// When the buttons leave too little room for the waveform (narrow window, e.g. a vertical video),
+    /// it gets its own row above them. If the buttons still don't fit, the volume slider is hidden.
+    /// </summary>
+    private void FitBottomBar()
+    {
+        double row = ButtonRow.ActualWidth;
+        if (row < 1 || _waveDrag || _volDrag) return;
+
+        // the width the items ask for, even when they are getting less than that
+        static double Wanted(Panel p) => p.Children.Cast<UIElement>().Sum(c => c.DesiredSize.Width);
+        bool hasVolume = !_imageMode && S.Layout.Bottom.Contains("volume");
+        double time = S.Layout.Bottom.Contains("time") ? TimeText.DesiredSize.Width : 0;
+        double buttons = Wanted(BottomLeft) + Wanted(BottomRight);
+        if (!_seekOnOwnRow) buttons -= time;
+        if (hasVolume && VolBar.Visibility != Visibility.Visible)
+            buttons += VolBar.Width + VolBar.Margin.Left + VolBar.Margin.Right;
+
+        double wave = row - buttons - time - Wave.Margin.Left - Wave.Margin.Right;
+        // some slack before going back, so the changing time can't make it flip back and forth
+        bool ownRow = !_imageMode && wave < MinWaveWidth + (_seekOnOwnRow ? 30 : 0);
+        if (ownRow != _seekOnOwnRow)
+        {
+            _seekOnOwnRow = ownRow;
+            HoverTip.Visibility = Visibility.Collapsed;
+            ApplyLayout();
+        }
+        VolBar.Visibility = hasVolume && ownRow && buttons > row ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>On = solid icon + colored dot; off = faded icon.</summary>

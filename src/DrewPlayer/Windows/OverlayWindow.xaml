@@ -123,15 +123,18 @@
                 </LinearGradientBrush>
             </Grid.Background>
 
+            <!-- narrow windows (vertical videos): the waveform and the time move up here, above the buttons -->
+            <DockPanel x:Name="SeekRow" VerticalAlignment="Bottom" Margin="12,0,12,54" Height="34" LastChildFill="True" Visibility="Collapsed" />
+
             <!-- left | waveform | right: what goes where comes from the Layout setting -->
-            <DockPanel VerticalAlignment="Bottom" Margin="12,0,12,12" Height="40" LastChildFill="True">
+            <DockPanel x:Name="ButtonRow" VerticalAlignment="Bottom" Margin="12,0,12,12" Height="40" LastChildFill="True">
                 <StackPanel x:Name="BottomLeft" DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button x:Name="BtnPrevFile" Style="{StaticResource IconButton}" ToolTip="{local:T Previous file (Page Up)}" />
                     <Button x:Name="BtnPlay" Style="{StaticResource IconButton}" Width="42" Height="40" />
                     <Button x:Name="BtnNextFile" Style="{StaticResource IconButton}" ToolTip="{local:T Next file (Page Down)}" />
                 </StackPanel>
-                <StackPanel x:Name="BottomRight" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock x:Name="TimeText" Margin="4,0,10,0" VerticalAlignment="Center"
+                <StackPanel x:Name="BottomRight" DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="TimeText" DockPanel.Dock="Right" Margin="4,0,10,0" VerticalAlignment="Center"
                                FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{StaticResource TextMain}" />
                     <StackPanel x:Name="VolGroup" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button x:Name="BtnVol" Style="{StaticResource IconButton}" ToolTip="{local:T Mute (M)}" />

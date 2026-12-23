@@ -90,7 +90,7 @@ public partial class OverlayWindow
             HoverTip.Visibility = Visibility.Visible;
             HoverTip.UpdateLayout();
             var x = Wave.TranslatePoint(new Point(f * Wave.ActualWidth, 0), BottomBar).X - HoverTip.ActualWidth / 2;
-            HoverTip.Margin = new Thickness(Math.Clamp(x, 4, Math.Max(4, BottomBar.ActualWidth - HoverTip.ActualWidth - 4)), 0, 0, 58);
+            HoverTip.Margin = new Thickness(Math.Clamp(x, 4, Math.Max(4, BottomBar.ActualWidth - HoverTip.ActualWidth - 4)), 0, 0, AboveSeek);
         }
 
         if (_waveDrag)
@@ -165,6 +165,7 @@ public partial class OverlayWindow
         bool showSp = Math.Abs(sp - 1) > 0.001;
         SpeedText.Visibility = showSp ? Visibility.Visible : Visibility.Collapsed;
         if (showSp) SpeedText.Text = $"{sp:0.##}×";
+        FitBottomBar(); // the time and the speed change width while playing
 
         RecolorBars();
         DebugSnapshot();
